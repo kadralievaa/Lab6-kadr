@@ -1,67 +1,131 @@
-﻿// PrintHeader();
+﻿// using System.ComponentModel;
+
+// PrintHeader();
 // PrintHeader();
 // Console.WriteLine("Основная часть программы");
 // PrintFooter();
 
-// void PrintHeader()
-// {
-//     Console.WriteLine("^_^");
-//     Console.WriteLine("Лабораторнаня работа №6");
-//     Console.WriteLine("0_0");
-// }
-
-// void PrintFooter()
-// {
-//     Console.WriteLine(">_<");
-//     Console.WriteLine("  Конец программы");
-//     Console.WriteLine("X_X");
-// }
-
-
-// //4
 // PrintStudentCard("Иванов Иван", "ИСП-221", 2);
 // PrintStudentCard("Смирнова Анна", "ИСП-222", 2);
 
 // PrintPurchase("Ноутбук", 65000, true);
 // PrintPurchase("Мышь", 1200, false);
 
-// void PrintStudentCard(string name, string group, int course)
-// {
-//     Console.WriteLine($"Студент: {name}, группа {group}, курс {course}");
-// }
+// //Шаг 2. Первый void-метод
+// void PrintHeader(){
+//     Console.WriteLine("^_^");
+//     Console.WriteLine("Лабораторная работа №6");
+//     Console.WriteLine("0_0");
+// } 
 
-// void PrintPurchase(string itemName, double price, bool hasDiscount)
-// {
+// void PrintFooter(){
+//     Console.WriteLine(">_<");
+//     Console.WriteLine("     Конец программы");
+//     Console.WriteLine("X_X");
+// } 
+
+// //Шаг 4. Параметризованное приветствие
+// void PrintStudentCard(string name, string group, int course){
+//     Console.WriteLine($"Студент : {name}, группа {group}, курс {course}");
+// } 
+
+// //Шаг 5. Несколько параметров разных типов
+// void PrintPurchase(string itemName, double price, bool hasDiscount){
 //     string discountLabel = hasDiscount ? " (со скидкой)" : "";
-//     Console.WriteLine($"{itemName}: {price} руб. {discountLabel}");
+//     Console.WriteLine($"{itemName}: {price} руб.{discountLabel}");
+// } 
+
+// //Шаг 7. Простые вычисляющие методы
+// int sum = Add(15, 17);
+// Console.WriteLine($"Сумма: {sum}");
+
+// double area = CalculateRectangleArea(3.5, 4.2);
+// Console.WriteLine($"Площадь прямоугольник: {area}");
+
+// bool isAdult = IsAdult(20);
+// Console.WriteLine($"Совершеннолетний: {isAdult}");
+
+// int Add(int a, int b){
+//     return a+b;
+// } 
+
+// double CalculateRectangleArea(double width, double height){
+//     return width * height;
+// } 
+
+// bool IsAdult(int age){
+//     return age >= 18;
+// } 
+
+// //Шаг 8. Использование результата сразу, без переменной
+// Console.WriteLine();
+// Console.WriteLine($"5 + 10 = {Add(5, 10)}");
+// Console.WriteLine($"Площадь 2x2 больше площади 1x5: {CalculateRectangleArea(2, 2) > CalculateRectangleArea(1, 5)}");
+
+//Шаг 10. Add для разных типов и количества аргументов
+// class Program {
+//     static void Main(){
+//         Console.WriteLine(Add(2, 3));
+//         Console.WriteLine(Add(2.5, 3.5));
+//         Console.WriteLine(Add(2, 3, 4));
+//     } 
+
+//     static int Add(int a, int b){
+//         return a + b;
+//     } 
+
+//     static double Add(double a, double b){
+//         return a + b;
+//     } 
+
+//     static int Add(int a, int b, int c){
+//         return a + b + c;
+//     }
+// } 
+
+//Шаг 12. Метод внутри метода
+// Console.WriteLine();
+// Console.WriteLine("Методы вызывают методы");
+// PrintNumberInfo(7);
+// PrintNumberInfo(10);
+// PrintNumberInfo(15);
+
+// bool IsEven(int number){
+//     return number % 2 == 0;
+// } 
+
+// void PrintNumberInfo(int number){
+//     string parity = IsEven(number) ? "четное" : "нечетное";
+//     Console.WriteLine($"{number} - {parity} число");
+// } 
+
+// //Шаг 13. Комбинируем с циклом из ПР5
+// Console.WriteLine();
+// Console.WriteLine("Методы + цикл");
+// for (int i = 1; i <= 5; i++){
+//     PrintNumberInfo(i);
 // }
 
+//Самостоятельные задания
+//Задание 1. Конвертер единиц ★
+double m1 = 10;
+double m2 = 15;
 
-// 7
-int sum = Add(15, 27);
-Console.WriteLine($"Сумма: {sum}");
-
-double area = CalculateRectangArea(3.5, 4.2);
-Console.WriteLine($"Площадь прямоугольника: {area}");
-
-bool isAdult = isAdult(20);
-Console.WriteLine($"Совершеннолетний: {isAdult}");
-
-int Add(int a, int b)
-{
-    return a + b;
-}
-
-double CalculateRectangArea(double width, double height)
-{
-    return width * height;
-}
-
-bool isAdult(int age)
-{
-    return age >= 18;
-}
+Console.WriteLine($"{m1} метров = {MetersToFeet(m1)} футов ");
+Console.WriteLine($"{m2} метров = {MetersToFeet(m2)} футов "); 
 
 Console.WriteLine();
-Console.WriteLine($"5 + 10 = {Add(5, 10)}");
-Console.WriteLine($"Площадь 2х2 больше площади 1ч5: {CalculateRectangArea(2, 2) > CalculateRectangArea(1, 5)}");
+
+double c1 = 0;
+double c2 = 30;
+
+Console.WriteLine($"{c1} C = {CelsiusToFahrenheit(c1)} F ");
+Console.WriteLine($"{c2} C = {CelsiusToFahrenheit(c2)} F ");
+
+double MetersToFeet(double meters){
+    return meters * 3.28084;
+} 
+
+double CelsiusToFahrenheit(double celsius){
+    return (celsius * 9/5) + 32;
+}
